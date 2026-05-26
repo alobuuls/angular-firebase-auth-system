@@ -1,0 +1,31 @@
+<h1>
+  Dashboard
+</h1>
+
+<p>
+  Info del usuario:
+</p>
+
+<p *ngIf="user?.fullname">
+  <b>
+    Fullname:
+  </b>
+
+  {{ user?.fullname }}
+</p>
+
+<p *ngIf="user?.email">
+  <b>
+    Email:
+  </b>
+  {{ user?.email }}
+</p>
+
+<p *ngIf="user?.phone">
+  <b>
+    Phone:
+  </b>
+  {{ user?.phone }}
+</p>
+
+<button (click)="logOut()">LogOut</button>
