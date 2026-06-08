@@ -1,23 +1,70 @@
-# 🚀 Angular Firebase Auth System
+<h1 align="center">🔥 Angular Firebase Auth System</h1>
 
-Sistema de autenticación desarrollado en **Angular 12** utilizando **Firebase Authentication**, que incluye login, registro, autenticación con Google y GitHub, manejo de sesión y protección de rutas mediante guards.
+<p align="center">
+  <img src="https://img.shields.io/badge/Angular-12-DD0031?logo=angular&logoColor=white" alt="Angular" />
+  <img src="https://img.shields.io/badge/Firebase-Authentication-FFCA28?logo=firebase&logoColor=black" alt="Firebase Authentication" />
+  <img src="https://img.shields.io/badge/Architecture-Modular-blue" alt="Modular Architecture" />
+  <img src="https://img.shields.io/badge/Status-Completed-brightgreen" alt="Completed" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/alobuuls/angular-firebase-auth-system" target="_blank"><img src="https://img.shields.io/badge/GitHub-Repository-181717?logo=github&logoColor=white" alt="Repository" /></a>
+  <a href="https://github.com/alobuuls/angular-firebase-auth-system/stargazers" target="_blank"><img src="https://img.shields.io/github/stars/alobuuls/angular-firebase-auth-system?style=social" alt="GitHub Stars" /></a>
+  <a href="https://github.com/alobuuls/angular-firebase-auth-system/commits/main" target="_blank"><img src="https://img.shields.io/github/last-commit/alobuuls/angular-firebase-auth-system" alt="Last Commit" /></a>
+</p>
 
 ---
 
-## ⚙️ Requisitos del sistema
+## 📑 Table of Contents
 
-Antes de ejecutar el proyecto, asegúrate de tener instalado:
+* [🔥 Angular Firebase Auth System](#-angular-firebase-auth-system)
 
-- 📦 **Node.js:** `v14.x` o `v16.x` *(preferiblemente `v24.13.0`)*
+  * [🌐 Live Demo](#-live-demo)
+  * [📖 Description](#-description)
+  * [⚙️ System Requirements](#️-system-requirements)
+  * [🚀 Project Installation](#-project-installation)
+  * [🔥 Firebase Configuration](#-firebase-configuration)
+  * [▶️ Run the Project](#️-run-the-project)
+  * [🧠 Project Architecture](#-project-architecture)
+  * [✨ Features](#-features)
+  * [🛠 Technologies Used](#-technologies-used)
+  * [📁 Project Structure](#-project-structure)
+  * [🔐 Authentication Flow](#-authentication-flow)
+  * [🔥 Best Practices Implemented](#-best-practices-implemented)
+  * [🎯 Project Goal](#-project-goal)
+  * [📄 License](#-license)
+
+---
+
+## 🌐 Live Demo
+
+🔗 https://alobuuls.github.io/angular-firebase-auth-system/
+
+---
+
+## 📖 Description
+
+> [!NOTE]
+> An Angular 12 authentication system powered by Firebase Authentication, featuring user registration, login, social authentication, session persistence, and route protection.
+
+The project demonstrates authentication workflows, route guards, reactive state management, Firebase integration, and scalable Angular architecture.
+
+---
+
+## ⚙️ System Requirements
+
+Before running the project, make sure you have installed:
+
+- 📦 **Node.js:** `v14.x – v16.x`
 - 📦 **npm:** `v6+`
 - 🅰️ **Angular CLI:** `v12.x`
-- 🔥 **Cuenta y proyecto en Firebase**
+- 🔥 **Firebase Project with Authentication enabled**
 
 ---
 
-## 🔍 Verificar versiones instaladas
+## 🔍 Verify Installed Versions
 
-Ejecuta los siguientes comandos en la terminal:
+Run the following commands in your terminal:
 
 ```bash
 node -v
@@ -27,16 +74,17 @@ ng version
 
 ---
 
-## 🚀 Instalación del proyecto
+## 🚀 Project Installation
 
-### 1️⃣ Clonar el repositorio
+### 1️⃣ Clone the repository
 
 ```bash
-git clone <URL_DEL_REPO>
+git clone git@github.com:alobuuls/angular-firebase-auth-system.git
+
 cd angular-firebase-auth-system
 ```
 
-### 2️⃣ Instalar dependencias
+### 2️⃣ Install dependencies
 
 ```bash
 npm install
@@ -44,148 +92,229 @@ npm install
 
 ---
 
-## 🔥 Configuración de Firebase
+## 🔥 Firebase Configuration
 
-Antes de ejecutar el proyecto, configura Firebase:
+Before running the project, configure Firebase Authentication.
 
-1. Crear proyecto en Firebase Console
-2. Activar Authentication
-3. Habilitar los siguientes métodos:
-   - Email/Password
-   - Google
-   - GitHub
+### 1️⃣ Create a Firebase Project
 
-4. Copiar configuración en:
+- Create a project in Firebase Console
+- Enable Authentication
+- Activate the following providers:
+  - Email / Password
+  - Google
+  - GitHub
+
+### 2️⃣ Add Firebase Credentials
+
+Update:
 
 ```bash
 src/environments/environment.ts
 ```
 
-### Ejemplo de configuración
+Example:
 
-```typescript
+```ts
 export const environment = {
   production: false,
   firebaseConfig: {
-    apiKey: "XXX",
-    authDomain: "XXX",
-    projectId: "XXX",
-    storageBucket: "XXX",
-    messagingSenderId: "XXX",
-    appId: "XXX"
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_AUTH_DOMAIN",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_STORAGE_BUCKET",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
   }
 };
 ```
 
 ---
 
-## ▶️ Ejecutar el proyecto
+## ▶️ Run the Project
+
+Start the development server:
 
 ```bash
 ng serve
 ```
 
-Luego abre en tu navegador:
+Then open:
 
-```bash
+```text
 http://localhost:4200
 ```
 
 ---
 
-## 🧠 Arquitectura del proyecto
+## 🧠 Project Architecture
 
-### 🔐 Auth Module
+The application follows a modular architecture based on authentication services, route guards, and reusable components.
 
-Incluye:
+### 📦 Authentication Components
 
-- `LoginComponent`
-- `RegisterComponent`
-- Social Login *(Google / GitHub)*
+Responsible for:
 
-### 🛡️ Guards
+* User registration
+* User login
+* Social authentication
+* Form validation
 
-- `AuthGuard` → Protege rutas privadas
-- `GuestGuard` → Evita acceso si el usuario ya inició sesión
+### 📦 Dashboard Component
 
-### 📦 Services
+Responsible for:
 
-- `AuthService` → Lógica de autenticación Firebase
-- `UserService` → Manejo del estado del usuario *(BehaviorSubject + localStorage)*
+* Displaying authenticated user information
+* Session management
+* Secure logout
 
-### 📊 Dashboard
+### 📦 Auth Service
 
-- Muestra información del usuario autenticado
-- Permite logout seguro
+Responsible for:
+
+* Firebase Authentication integration
+* Login and registration logic
+* Google authentication
+* GitHub authentication
+* Logout management
+
+### 📦 User Service
+
+Responsible for:
+
+* User state management
+* Session persistence
+* BehaviorSubject handling
+* Local storage synchronization
+
+### 📦 Route Guards
+
+Responsible for:
+
+* Protecting private routes
+* Restricting authenticated users from guest pages
+* Authentication validation
+
+### 📦 Interfaces
+
+Responsible for:
+
+* Authentication contracts
+* User data structures
+* Type safety
 
 ---
 
-## ⚙️ Características principales
+## ✨ Features
 
-- 🔐 Registro de usuarios
-- 🔑 Login con email y password
-- 🌐 Login con Google
-- 🐙 Login con GitHub
-- 🛡️ Protección de rutas mediante Guards
-- 💾 Persistencia de sesión
-- 📡 Firebase Authentication
-- 🔄 Reactive Forms
-- 📦 Arquitectura modular
-
----
-
-## 🛠️ Tecnologías utilizadas
-
-- 🅰️ Angular 12
-- 🔥 Firebase Authentication
-- ⚡ TypeScript
-- 🔄 RxJS
-- 🌐 Angular Router
-- 🎨 Angular Material
+* 🔐 User registration
+* 🔑 Email and password login
+* 🌐 Google authentication
+* 🐙 GitHub authentication
+* 🛡️ Route protection with guards
+* 💾 Session persistence
+* 📡 Firebase Authentication integration
+* 🔄 Reactive user state management
+* 🎯 Strong typing with TypeScript
+* 📦 Modular architecture
 
 ---
 
-## 📁 Estructura del proyecto
+## 🛠 Technologies Used
 
-```bash
+| Technology | Purpose |
+|------------|---------|
+| Angular 12 | Front-End Framework |
+| TypeScript | Application Logic |
+| Firebase Authentication | Authentication |
+| RxJS | State Management |
+| Angular Router | Navigation |
+| Angular Forms | Form Handling |
+| HTML5 | Structure |
+| CSS3 | Styling |
+
+---
+
+## 📁 Project Structure
+
+```text
 src/
+
 ├── app/
 │   ├── auth/
 │   │   ├── login/
 │   │   └── register/
+│   │
 │   ├── dashboard/
+│   │
 │   ├── guards/
+│   │   ├── auth.guard.ts
+│   │   └── guest.guard.ts
+│   │
 │   ├── services/
+│   │   ├── auth.service.ts
+│   │   └── user.service.ts
+│   │
 │   ├── interfaces/
+│   │   ├── auth_method.ts
+│   │   └── user.ts
+│   │
 │   ├── app.routes.ts
 │   └── app.module.ts
+│
 ├── environments/
+│   ├── environment.ts
+│   └── environment.prod.ts
+│
+└── main.ts
 ```
 
 ---
 
-## 🔐 Flujo de autenticación
+## 🔐 Authentication Flow
 
-1. Usuario se registra o inicia sesión
-2. Firebase valida las credenciales
-3. Se guarda el usuario en `UserService`
-4. Se redirige automáticamente al Dashboard
-5. Los Guards protegen las rutas según el estado de autenticación
-
----
-
-## 👨‍💻 Buenas prácticas implementadas
-
-- Separación por módulos *(Auth / Services / Guards)*
-- Manejo de estado con `BehaviorSubject`
-- Uso de `Reactive Forms`
-- Protección de rutas
-- Servicios inyectables
-- Arquitectura escalable
-- Código reutilizable
+1. User registers or logs in.
+2. Firebase validates credentials.
+3. User data is stored through the User Service.
+4. The application redirects to the dashboard.
+5. Route Guards validate access permissions.
+6. Session remains active until logout.
 
 ---
 
-## 📄 Licencia
+## 🔥 Best Practices Implemented
 
-Proyecto desarrollado con fines educativos y de portafolio.
+* Separation of concerns
+* Modular architecture
+* Authentication guards
+* Reactive state management with RxJS
+* Session persistence
+* Strong typing with interfaces
+* Dependency injection
+* Reusable services
+* Firebase authentication abstraction
+* Scalable project structure
+
+---
+
+## 🎯 Project Goal
+
+Practice and strengthen Angular authentication concepts through a real-world authentication system:
+
+* Firebase Authentication
+* Route Protection
+* Reactive State Management
+* Social Authentication
+* Session Persistence
+* Angular Services
+* Dependency Injection
+* TypeScript Interfaces
+* Front-End Architecture
+
+---
+
+## 📄 License
+
+This project is intended for educational and portfolio purposes.
+
+Created by **Alondra Francisco**.
